@@ -18,7 +18,8 @@ the whole site is a cut-away of a minecraft world you scroll down through, sky t
 
 - **the night world** is my 4k fly-through, rebuilt as gpu parallax layers (the cut face, landscape bands and trees at their own measured speeds, and the stars, which turn with the clip's time). `tools/world/build_night_layers.py` makes it from the video. flip the lever for day.
 - **mining**: ore veins sit in the cave walls of every page at the depth they belong. hold one down to mine it; drops go in a real hotbar, pickaxes go stone → iron → diamond → netherite.
-- **advancements**: 29 of them across three tabs, with the game's toasts.
+- **advancements**: 32 of them across three tabs, with the game's toasts.
+- **the homestead**: note blocks you can play and tune, a cat on a chest that refills daily, a bed that skips to morning, and fishing while you queue. sprites come from `tools/homestead/draw.py`.
 - **secrets**: press `/` for a command bar (`/weather thunder`, `/summon dragon`, `/ride minecart`, `/nether`...), type words, try old codes.
 
 ## stack

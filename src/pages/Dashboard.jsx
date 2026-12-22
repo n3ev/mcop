@@ -93,10 +93,10 @@ export default function Dashboard() {
               <button className="btn primary big" onClick={() => nav('/preferences')}>Add your age group to play</button>
             ) : user.mcVerified ? (
               <button className="btn primary big cta" disabled={busy} onClick={quickPlay}>
-                {busy ? 'Finding your buddy…' : '⛏ Play with my style'}
+                {busy ? 'Finding your buddy…' : 'Play with my style'}
               </button>
             ) : (
-              <button className="btn primary big" onClick={() => nav('/account')}>Link account to play ⛏</button>
+              <button className="btn primary big" onClick={() => nav('/account')}>Link account to play</button>
             )}
             <button className="btn" onClick={() => nav('/invite')}><Ico name="lead" className="btn-ico" />Play with a friend</button>
             <button className="btn ghost" onClick={() => nav('/questionnaire')}>Play a different style</button>
@@ -121,8 +121,8 @@ export default function Dashboard() {
         </div>
       )}
 
-      <Link to="/worlds" className="panel-worlds-link"><Ico name="filled_map" className="btn-ico" />My saved worlds →</Link>
-      {!user.campfire && <Link to="/campfire" className="panel-worlds-link"><Ico name="campfire" className="btn-ico" />The Campfire: keep MCOP free →</Link>}
+      <Link to="/worlds" className="panel-worlds-link"><Ico name="filled_map" className="btn-ico" />My saved worlds</Link>
+      {!user.campfire && <Link to="/campfire" className="panel-worlds-link"><Ico name="campfire" className="btn-ico" />The Campfire: keep MCOP free</Link>}
 
       {social.pending.length > 0 && (
         <div className="panel-history">

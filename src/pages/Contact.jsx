@@ -86,16 +86,16 @@ export default function Contact() {
       <section className="stratum-surface">
         <div className="pair">
           <div className="frame how-section">
-            <p className="section-eyebrow">Say hello</p>
+            <h2 className="sec">Say hello</h2>
             <p className="muted" style={{ marginBottom: 16 }}>
-              MCOP is built and run by one person. Bugs, ideas, "hey this is cool" —
+              MCOP is built and run by one person. Bugs, ideas, "hey this is cool":
               it all comes straight to me and I actually read it.
             </p>
             <ContactForm />
           </div>
 
           <div className="frame how-section">
-            <p className="section-eyebrow">Find me</p>
+            <h2 className="sec">Find me</h2>
             <div className="kv spec-rows">
               <div className="kv-row">
                 <span className="kv-key">Email</span>
@@ -137,7 +137,7 @@ export default function Contact() {
       {/* ── what reaching out actually gets you ── */}
       <section className="stratum-stone">
         <div className="wrap frame" style={{ maxWidth: 900 }}>
-          <p className="section-eyebrow">Good things to send</p>
+          <h2 className="sec">Good things to send</h2>
           <div className="hour-grid">
             <div className="hour-card">
               <span className="hour-icon"><Ico name="spider_eye" /></span>
@@ -166,7 +166,7 @@ export default function Contact() {
       {/* ── for anyone making a video or post about it ── */}
       <section className="stratum-deep">
         <div className="wrap frame" style={{ maxWidth: 900 }}>
-          <p className="section-eyebrow">Press kit</p>
+          <h2 className="sec">Press kit</h2>
           <p className="muted" style={{ marginBottom: 14 }}>
             Making a video or a post about MCOP? Use any of these, no need to ask. A link back to mcop.world is all I'd love in return.
           </p>

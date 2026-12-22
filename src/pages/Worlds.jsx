@@ -56,7 +56,7 @@ export default function Worlds() {
       ) : worlds.length === 0 ? (
         <div className="worlds-empty">
           <p className="muted">Nothing saved yet. After your next session, hit <strong>Save world</strong> before you leave and it'll show up here.</p>
-          <Link to="/questionnaire" className="btn primary">⛏ Find a buddy</Link>
+          <Link to="/questionnaire" className="btn primary">Find a buddy</Link>
         </div>
       ) : (
         <>

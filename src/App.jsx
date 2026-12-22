@@ -46,9 +46,6 @@ const Admin = lazy(() => import('./pages/Admin.jsx'))
 const Terms = lazy(() => import('./pages/Legal.jsx').then(m => ({ default: m.Terms })))
 const Privacy = lazy(() => import('./pages/Legal.jsx').then(m => ({ default: m.Privacy })))
 
-const reduced = () =>
-  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 // the site's main sections, each a hanging sign that swings a little on the
 // active route. NavLink handles the active state for us.
 function PrimaryNav() {
@@ -258,33 +255,6 @@ export default function App() {
   // tell it to re-measure the document height when a new page settles.
   useEffect(() => { remeasureSoon() }, [location.pathname])
 
-  // scroll reveals: the world assembles as it enters the viewport.
-  // reduced-motion users never get the classes at all.
-  useEffect(() => {
-    if (reduced() || !('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return
-        en.target.classList.add('rv-in')
-        io.unobserve(en.target)
-      })
-    }, { threshold: 0.12 })
-    const scan = () => {
-      document
-        .querySelectorAll('.how-card, .hour-card, .stat, .review-card, .post-card, .hero-bullets li, .panel-history, .faq, .section-eyebrow')
-        .forEach((el, i) => {
-          if (el.classList.contains('rv-in')) return
-          el.classList.add('rv')
-          el.style.setProperty('--rv-d', (i % 6) * 55 + 'ms')
-          io.observe(el)
-        })
-    }
-    scan()
-    const t1 = setTimeout(scan, 400)
-    const t2 = setTimeout(scan, 1200)
-    return () => { clearTimeout(t1); clearTimeout(t2); io.disconnect() }
-  }, [location.pathname])
-
   // sections out of view stop animating
   useEffect(() => pauseOffscreen(), [])
 
@@ -350,7 +320,7 @@ export default function App() {
       </main>
 
       <footer className="footer" onClick={tapBedrock}>
-        <span>© {new Date().getFullYear()} MCOP · Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</span>
+        <span>© {new Date().getFullYear()} MCOP. Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</span>
         <nav className="footer-links" aria-label="Footer">
           <Link to="/questionnaire">Find a buddy</Link>
           <Link to="/invite">Play with a friend</Link>

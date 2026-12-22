@@ -7,6 +7,7 @@ import { AuthProvider } from './context/AuthContext.jsx'
 import { captureRef } from './lib/attribution.js'
 import './tokens.css'
 import './styles.css'
+import './homestead.css'
 
 captureRef() // before anything navigates away from the landing URL
 

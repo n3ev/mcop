@@ -125,6 +125,15 @@ export function collect(key, deep) {
   return { drop: ore.drop, n, xp }
 }
 
+// something from outside the walls (a chest, a fishing line) for the hotbar
+export function give(items, xp = 0) {
+  const next = { ...state.items }
+  for (const [item, n] of Object.entries(items)) next[item] = (next[item] || 0) + n
+  state = { ...state, items: next, xp: state.xp + xp }
+  save()
+  window.dispatchEvent(new Event('mcop:show-hotbar'))
+}
+
 // the next pickaxe up, if there is one, and whether you have what it takes
 export function nextPick() {
   const next = PICKS[tierOf(state.pick) + 1]

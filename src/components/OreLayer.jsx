@@ -22,7 +22,7 @@ function rng(seed) {
 }
 
 // anything a vein mustn't cover: the reading panels, cards, buttons, the hero
-const SOLID = '.frame, .card, .title-screen, .hero-eyebrow, .hero-sub, .hero-bullets li, .activity-ticker, .btn, .dig-cue, .descend-link, .end-links, .wrap, .page > *, .footer'
+const SOLID = '.frame, .card, .title-col, .homestead, .title-screen, .hero-eyebrow, .hero-sub, .hero-bullets li, .activity-ticker, .btn, .dig-cue, .descend-link, .end-links, .wrap, .page > *, .footer'
 
 function layoutVeins(path, nether) {
   const doc = document.documentElement

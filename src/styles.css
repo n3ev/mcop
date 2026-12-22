@@ -1528,15 +1528,6 @@ html.is-dead .depth-meter { visibility: hidden; }
   90% { transform: translate(2px, -2px); }
 }
 
-/* scroll reveals: the world assembles in blocky steps */
-.rv {
-  opacity: 0;
-  transform: translateY(18px) scale(0.97);
-  transition: opacity 0.4s var(--steps), transform 0.4s var(--steps);
-  transition-delay: var(--rv-d, 0ms);
-}
-.rv-in { opacity: 1; transform: none; }
-
 /* themed scrollbar */
 ::-webkit-scrollbar { width: 14px; height: 14px; }
 ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.55); border-left: 2px solid var(--gui-edge); }
@@ -1584,7 +1575,6 @@ html.is-dead .depth-meter { visibility: hidden; }
     scroll-behavior: auto !important;
   }
   .ember, .firefly, .cloud, .title-screen::before { display: none !important; }
-  .rv { opacity: 1 !important; transform: none !important; }
   .scroll-xp-fill { animation: none !important; }
 }
 

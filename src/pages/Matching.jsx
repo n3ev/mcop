@@ -14,6 +14,7 @@ import { askNotifyPermission, notifyMatchFound } from '../lib/notify.js'
 import { joinSavedQueue } from '../lib/play.js'
 import { unlock } from '../lib/achievements.js'
 import MatchOffline from '../components/MatchOffline.jsx'
+import Fishing from '../components/Fishing.jsx'
 import ShareInvite from '../components/ShareInvite.jsx'
 import MatchNight from '../components/MatchNight.jsx'
 
@@ -177,7 +178,8 @@ export default function Matching() {
         ) : (
           <p className="muted">Hang tight: you'll be paired with the first good fit that joins.</p>
         )}
-        <p className="gen-seed">Seed: {seed} · Biome: Friendship Plains</p>
+        <Fishing />
+        <p className="gen-seed">Seed: {seed}. Biome: Friendship Plains</p>
       </section>
     )
   }
@@ -226,7 +228,7 @@ export default function Matching() {
       )}
 
       <p className="muted" style={{ marginTop: 24 }}>Both of you are about to share a private Minecraft world for one hour.</p>
-      <button className="btn primary big" onClick={goPlay}>Open the server →</button>
+      <button className="btn primary big" onClick={goPlay}>Open the server</button>
     </section>
   )
 }

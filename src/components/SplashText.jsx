@@ -41,6 +41,9 @@ export const SPLASHES = [
   'The ores in the walls? Minable.',
   'Creative mode changed. Click around.',
   'Don\'t stand still in the caves...',
+  'Shave and a haircut...',
+  'Please pet the cat!',
+  'Now with fishing!',
 ]
 
 // deterministic pick for the day so the splash is stable across a session's

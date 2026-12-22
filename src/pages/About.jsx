@@ -13,7 +13,7 @@ export default function About() {
       <section className="stratum-surface">
         <div className="pair">
           <div className="frame how-section">
-            <p className="section-eyebrow">Why MCOP exists</p>
+            <h2 className="sec">Why MCOP exists</h2>
             <div className="story-copy">
               <p>I'm a uni student in Sydney who kept hitting the same wall: a world of your own gets old fast, and finding someone to share one with was miserable. Forum posts that died in silence. Discord servers full of strangers talking past each other. Friends who "totally would" but never log on.</p>
               <p>So I built the thing I wanted: press one button, get a real person who plays like you do, and be punching trees together inside a minute. No small talk required. The game is the small talk.</p>
@@ -22,7 +22,7 @@ export default function About() {
           </div>
 
           <div className="frame how-section">
-            <p className="section-eyebrow">What you do for the hour</p>
+            <h2 className="sec">What you do for the hour</h2>
             <p className="muted" style={{ margin: '0 auto 18px' }}>
               Once you're both in, a menu opens and you pick together. Change it any time with /hour.
             </p>
@@ -42,13 +42,13 @@ export default function About() {
       <section className="stratum-surface">
         <div className="pair">
           <div className="frame how-section">
-            <p className="section-eyebrow">What we ask</p>
+            <h2 className="sec">What we ask</h2>
             <ul className="ask-list">
-              <li><strong>Game mode</strong> — survival, creative, or somewhere in between.</li>
-              <li><strong>Playstyle</strong> — builder, explorer, redstone brain, fighter, or just chilling.</li>
-              <li><strong>Experience</strong> — first week or thousand-hour veteran.</li>
-              <li><strong>Vibe</strong> — chatty and social, or heads-down and building.</li>
-              <li><strong>How long you've got</strong> — matched right now, or notified when someone shows up.</li>
+              <li><strong>Game mode</strong>: survival, creative, or somewhere in between.</li>
+              <li><strong>Playstyle</strong>: builder, explorer, redstone brain, fighter, or just chilling.</li>
+              <li><strong>Experience</strong>: first week or thousand-hour veteran.</li>
+              <li><strong>Vibe</strong>: chatty and social, or heads-down and building.</li>
+              <li><strong>How long you've got</strong>: matched right now, or notified when someone shows up.</li>
             </ul>
             <p className="muted small" style={{ marginTop: 16 }}>
               No account needed to answer. Sign up and we remember it for next time.
@@ -56,7 +56,7 @@ export default function About() {
           </div>
 
           <div className="frame how-section">
-            <p className="section-eyebrow">How the match is scored</p>
+            <h2 className="sec">How the match is scored</h2>
             <div className="score-steps">
               <div className="score-step"><span className="score-num">1</span><p>Every answer you share adds to a compatibility score between you and everyone else in the queue.</p></div>
               <div className="score-step"><span className="score-num">2</span><p>The questions that matter most, like game mode and playstyle, count double. The lighter ones count once.</p></div>
@@ -71,7 +71,7 @@ export default function About() {
       <section className="stratum-stone">
         <div className="pair">
           <div className="frame how-section">
-            <p className="section-eyebrow">Under the hood</p>
+            <h2 className="sec">Under the hood</h2>
             <div className="hour-grid">
               <div className="hour-card">
                 <span className="hour-icon"><Ico name="clock_00" /></span>
@@ -96,14 +96,17 @@ export default function About() {
             </div>
           </div>
 
-          <Reviews />
+          <div className="frame reviews-section">
+            <h2 className="sec">What players say</h2>
+            <Reviews />
+          </div>
         </div>
       </section>
 
       {/* ── the roadmap ── */}
       <section className="stratum-mineshaft">
         <div className="wrap frame" style={{ maxWidth: 860 }}>
-          <p className="section-eyebrow">Mining next</p>
+          <h2 className="sec">Mining next</h2>
           <div className="hour-grid">
             <div className="hour-card">
               <span className="mc-badge">digging now</span>
@@ -118,6 +121,7 @@ export default function About() {
             </div>
           </div>
           <ul className="patch-list shipped-list">
+            <li><span className="patch-date">Dec 2026</span> A house to come home to: note blocks, a cat with opinions, a chest that refills every day, and fishing in the queue. And the world behind the page runs a lot smoother.</li>
             <li><span className="patch-date">Oct 2026</span> Play with a friend: one invite link, your own server for the hour. Download any saved world as a singleplayer save. The Campfire, for anyone who wants to help keep MCOP free. And a vote on which game gets a buddy button next.</li>
             <li><span className="patch-date">Oct 2026</span> The ores are real now: mine them, craft better pickaxes, earn 29 advancements. And a smoother world.</li>
             <li><span className="patch-date">Jul 2026</span> Smarter matchmaking, no-show requeue, saved worlds page, email verification.</li>
@@ -128,7 +132,7 @@ export default function About() {
           </ul>
         </div>
 
-        <Link to="/help" className="descend-link">▼ Keep descending: questions and house rules ▼</Link>
+        <Link to="/help" className="descend-link">Keep descending: questions and house rules</Link>
       </section>
     </div>
   )

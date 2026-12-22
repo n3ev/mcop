@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Fishing from './Fishing.jsx'
 
 // what the queue pages show when the matchmaking server can't be reached —
 // the game's own "Failed to connect" screen, honestly, instead of pretending.
@@ -27,7 +28,8 @@ export default function MatchOffline({ onRetry }) {
         <button className="btn primary" onClick={retry} disabled={busy}>{busy ? 'Connecting…' : 'Try again'}</button>
         <Link to="/" className="btn ghost">Back to title screen</Link>
       </div>
-      <p className="muted small mc-disconnect-tip">While you wait: the ores in the cave walls are real. Hold one down.</p>
+      <Fishing />
+      <p className="muted small mc-disconnect-tip">The ores in the cave walls are real too. Hold one down.</p>
     </section>
   )
 }

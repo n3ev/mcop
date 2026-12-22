@@ -69,7 +69,7 @@ export default function ServerStatus() {
         <div className="srv-motd srv-motd-2">
           {s.state === 'offline'
             ? 'Matchmaking is down for a bit. The site is still yours to explore.'
-            : 'Paper 1.21.4 · Java Edition · hosted in Sydney, playable anywhere'}
+            : 'Java Edition 1.21.4, hosted in Sydney, playable anywhere'}
         </div>
       </div>
     </div>

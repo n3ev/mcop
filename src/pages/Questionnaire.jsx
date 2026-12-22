@@ -146,7 +146,7 @@ export default function Questionnaire() {
             autoFocus
           />
           <button className="btn primary" disabled={!email.trim() || busy} onClick={() => play(answers, email)}>
-            Lock in my spot →
+            Lock in my spot
           </button>
         </div>
       </section>
@@ -159,7 +159,7 @@ export default function Questionnaire() {
     <section className="card" key={step}>
       <div className="progress"><div className="progress-bar" style={{ width: progress + '%' }} /></div>
       <div className="step">
-        <span className="tag">Question {step}/{totalQ}</span>
+        <span className="tag">Question {step} of {totalQ}</span>
         <h2>{q.text}</h2>
         <div className="options">
           {q.options.map(opt => (

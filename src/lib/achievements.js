@@ -4,11 +4,12 @@ import { playRare } from './sound.js'
 // in that tab's tree, and a cryptic HINT (never the literal trigger). ids are
 // stable — they're what's saved, so earned progress survives any reshuffle.
 // the rare one auto-unlocks once everything that counts toward it is earned;
-// it stays "???" and purple until then. `extra` ones need a real match or
-// account, so they never block the rare one.
+// it stays "???" and purple until then. `extra` ones never block the rare one:
+// they need a real match or account, or came after people had already earned it.
 const KEY = 'mcop_achievements'
 export const BLOCK = '/assets/textures/blocks/'
 export const ITEM = '/assets/textures/items/'
+export const HOME = '/assets/textures/homestead/'
 
 export const RARE_ID = 'ender-of-the-line'
 
@@ -36,6 +37,9 @@ export const ACHIEVEMENTS = [
   { id: 'verified',           tab: 'site', title: 'Who Goes There',   hint: 'Prove the name on your profile is really yours.',        icon: ITEM + 'compass_00.png',   tier: 'task',      col: 2, row: 4, parent: 'know-thyself', extra: true },
   { id: 'plus-one',           tab: 'site', title: 'Plus One',         hint: 'Bring someone you already know to the fire.',            icon: ITEM + 'lead.png',         tier: 'goal',      col: 3, row: 3, parent: 'spread-the-word', extra: true },
   { id: 'player-two',         tab: 'site', title: 'Player Two',       hint: 'It is dangerous to go alone. So don\'t.',                icon: ITEM + 'totem_of_undying.png', tier: 'challenge', col: 3, row: 4, parent: 'verified', extra: true },
+  { id: 'gone-fishing',       tab: 'site', title: 'Fishy Business',   hint: 'The queue goes faster with a line in the water.',        icon: HOME + 'cod.png',          tier: 'task',      col: 3, row: 0, parent: 'torchbearer', extra: true },
+  { id: 'cat-person',         tab: 'site', title: 'Cat Person',       hint: 'Someone is sitting on the thing you want to open.',      icon: HOME + 'cat-face.png',     tier: 'task',      col: 3, row: 1, parent: 'night-owl', extra: true },
+  { id: 'in-tune',            tab: 'site', title: 'Two Bits',         hint: 'Eight blocks by the house. Shave and a haircut…',        icon: HOME + 'note-block.png',   tier: 'goal',      col: 3, row: 2, parent: 'cant-break-bedrock', extra: true },
 
   // ── Mining: the ores in the cave walls ──
   { id: 'stone-age',          tab: 'mining', title: 'Stone Age',            hint: 'The walls are full of ore. Hold on to one.',          icon: ITEM + 'stone_pickaxe.png',   tier: 'task',  col: 0, row: 2, parent: null },

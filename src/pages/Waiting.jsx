@@ -7,6 +7,7 @@ import { askNotifyPermission, notifyMatchFound } from '../lib/notify.js'
 import { joinSavedQueue } from '../lib/play.js'
 import { unlock } from '../lib/achievements.js'
 import MatchOffline from '../components/MatchOffline.jsx'
+import Fishing from '../components/Fishing.jsx'
 import ShareInvite from '../components/ShareInvite.jsx'
 import MatchNight from '../components/MatchNight.jsx'
 
@@ -79,6 +80,7 @@ export default function Waiting() {
         Keep this tab open and we'll drop you straight into the server when matched.
         Or close it, the email has everything you need.
       </p>
+      <Fishing />
       <MatchNight className="in-card" />
       <ShareInvite compact label="Bring a buddy faster" />
       <button className="btn ghost" onClick={() => nav('/')}>Back to start</button>

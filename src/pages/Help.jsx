@@ -12,7 +12,7 @@ export default function Help() {
       <section className="stratum-surface">
         <div className="pair">
           <div className="frame how-section">
-            <p className="section-eyebrow">Before you play</p>
+            <h2 className="sec">Before you play</h2>
             <div className="hour-grid">
               <div className="hour-card">
                 <span className="hour-icon"><Ico name="block:grass-side" /></span>
@@ -38,7 +38,7 @@ export default function Help() {
           </div>
 
           <div className="frame reviews-section">
-            <p className="section-eyebrow">Common questions</p>
+            <h2 className="sec">Common questions</h2>
             <div className="faq-list">
               {COMMON.map(f => (
                 <details className="faq" key={f.q}>
@@ -54,7 +54,7 @@ export default function Help() {
       {/* ── troubleshooting ── */}
       <section className="stratum-stone">
         <div className="wrap frame" style={{ maxWidth: 900 }}>
-          <p className="section-eyebrow">If something's off</p>
+          <h2 className="sec">If something's off</h2>
           <div className="faq-list">
             {TROUBLE.map(f => (
               <details className="faq" key={f.q}>
@@ -69,7 +69,7 @@ export default function Help() {
       {/* ── house rules ── */}
       <section className="stratum-deep">
         <div className="wrap frame" style={{ maxWidth: 720 }}>
-          <p className="section-eyebrow">House rules</p>
+          <h2 className="sec">House rules</h2>
           <ul className="rules-list">
             <li>Be cool. You're someone's hour of Minecraft today.</li>
             <li>No griefing your buddy. You're on the same team.</li>
@@ -82,7 +82,7 @@ export default function Help() {
           </p>
         </div>
 
-        <Link to="/contact" className="descend-link">▼ Still stuck? Get in touch ▼</Link>
+        <Link to="/contact" className="descend-link">Still stuck? Get in touch</Link>
       </section>
     </div>
   )
