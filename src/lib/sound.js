@@ -99,8 +99,7 @@ export function playFirework() {}
 export function playHissBoom() {}
 
 /* ── jukebox: Neev's note block record (90210 cover), looped quietly.
-   buffered ahead of time (after the page settles, so it never competes with
-   the world renders) so the first play starts instantly. */
+   */
 let musicEl = null
 
 function ensureMusic() {
@@ -113,12 +112,8 @@ function ensureMusic() {
   return musicEl
 }
 
-// warm the buffer once the page is idle
-if (typeof window !== 'undefined') {
-  const warm = () => setTimeout(ensureMusic, 1500)
-  if (document.readyState === 'complete') warm()
-  else window.addEventListener('load', warm, { once: true })
-}
+// it's a 4MB record: only fetched when someone reaches for the lever
+export const warmMusic = () => { ensureMusic() }
 
 export const isMusicOn = () => !!musicEl && !musicEl.paused
 

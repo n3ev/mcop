@@ -20,3 +20,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <Analytics />
   </React.StrictMode>,
 )
+
+// a tab left open across a deploy asks for page files that are gone: get the new ones
+window.addEventListener('vite:preloadError', () => {
+  const last = Number(sessionStorage.getItem('mcop_reloaded') || 0)
+  if (Date.now() - last < 10000) return
+  sessionStorage.setItem('mcop_reloaded', String(Date.now()))
+  window.location.reload()
+})
+
+if (new URLSearchParams(window.location.search).has('fps')) import('./lib/fps.js').then(m => m.fpsMeter())

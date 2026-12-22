@@ -1,35 +1,13 @@
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import Landing from './pages/Landing.jsx'
-import About from './pages/About.jsx'
-import Help from './pages/Help.jsx'
-import Contact from './pages/Contact.jsx'
-import Questionnaire from './pages/Questionnaire.jsx'
-import Matching from './pages/Matching.jsx'
-import Waiting from './pages/Waiting.jsx'
-import Session from './pages/Session.jsx'
-import PostSession from './pages/PostSession.jsx'
-import Auth from './pages/Auth.jsx'
-import Account from './pages/Account.jsx'
-import Preferences from './pages/Preferences.jsx'
-import Settings from './pages/Settings.jsx'
-import ForgotPassword from './pages/ForgotPassword.jsx'
-import ResetPassword from './pages/ResetPassword.jsx'
-import NotFound from './pages/NotFound.jsx'
-import VerifyEmail from './pages/VerifyEmail.jsx'
-import Worlds from './pages/Worlds.jsx'
-import Invite from './pages/Invite.jsx'
-import JoinInvite from './pages/JoinInvite.jsx'
-import Campfire from './pages/Campfire.jsx'
-import Games from './pages/Games.jsx'
-import Admin from './pages/Admin.jsx'
-import { Terms, Privacy } from './pages/Legal.jsx'
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import BugReport from './components/BugReport.jsx'
 import SoundToggle from './components/SoundToggle.jsx'
 import Lever from './components/Lever.jsx'
 import { useAuth } from './context/AuthContext.jsx'
-import { playClick, playTick, playHissBoom, playError, isMusicOn, startMusic, stopMusic } from './lib/sound.js'
+import { playClick, playTick, playHissBoom, playError, isMusicOn, startMusic, stopMusic, warmMusic } from './lib/sound.js'
 import { burst, explosion } from './lib/particles.js'
+import { pauseOffscreen } from './lib/offscreen.js'
 import { subscribeScroll, remeasureSoon } from './lib/scroll.js'
 import { unlock, isUnlocked } from './lib/achievements.js'
 import AchievementsOverlay, { AchievementsButton } from './components/Achievements.jsx'
@@ -41,6 +19,32 @@ import Toasts from './components/Toasts.jsx'
 import OreLayer from './components/OreLayer.jsx'
 import Hotbar from './components/Hotbar.jsx'
 import { PAGES } from './data/seo.js'
+
+// everything past the home page loads when you go there
+const About = lazy(() => import('./pages/About.jsx'))
+const Help = lazy(() => import('./pages/Help.jsx'))
+const Contact = lazy(() => import('./pages/Contact.jsx'))
+const Questionnaire = lazy(() => import('./pages/Questionnaire.jsx'))
+const Matching = lazy(() => import('./pages/Matching.jsx'))
+const Waiting = lazy(() => import('./pages/Waiting.jsx'))
+const Session = lazy(() => import('./pages/Session.jsx'))
+const PostSession = lazy(() => import('./pages/PostSession.jsx'))
+const Auth = lazy(() => import('./pages/Auth.jsx'))
+const Account = lazy(() => import('./pages/Account.jsx'))
+const Preferences = lazy(() => import('./pages/Preferences.jsx'))
+const Settings = lazy(() => import('./pages/Settings.jsx'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword.jsx'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+const VerifyEmail = lazy(() => import('./pages/VerifyEmail.jsx'))
+const Worlds = lazy(() => import('./pages/Worlds.jsx'))
+const Invite = lazy(() => import('./pages/Invite.jsx'))
+const JoinInvite = lazy(() => import('./pages/JoinInvite.jsx'))
+const Campfire = lazy(() => import('./pages/Campfire.jsx'))
+const Games = lazy(() => import('./pages/Games.jsx'))
+const Admin = lazy(() => import('./pages/Admin.jsx'))
+const Terms = lazy(() => import('./pages/Legal.jsx').then(m => ({ default: m.Terms })))
+const Privacy = lazy(() => import('./pages/Legal.jsx').then(m => ({ default: m.Privacy })))
 
 const reduced = () =>
   window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -108,6 +112,7 @@ function JukeboxToggle() {
     <Lever
       on={on}
       label="Jukebox"
+      onReach={warmMusic}
       onChange={(v) => { setOn(v); if (v) { startMusic(); unlock('going-gold') } else stopMusic() }}
     />
   )
@@ -280,6 +285,9 @@ export default function App() {
     return () => { clearTimeout(t1); clearTimeout(t2); io.disconnect() }
   }, [location.pathname])
 
+  // sections out of view stop animating
+  useEffect(() => pauseOffscreen(), [])
+
   // you can't break bedrock. you can try.
   const tapBedrock = (e) => {
     if (e.target.closest('button, a, .lever, input')) return
@@ -309,6 +317,7 @@ export default function App() {
       </header>
 
       <main className="content">
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/about" element={<About />} />
@@ -337,6 +346,7 @@ export default function App() {
           <Route path="/privacy" element={<div className="page"><Privacy /></div>} />
           <Route path="*" element={<div className="page"><NotFound /></div>} />
         </Routes>
+        </Suspense>
       </main>
 
       <footer className="footer" onClick={tapBedrock}>
