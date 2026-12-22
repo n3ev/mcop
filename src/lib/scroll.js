@@ -8,6 +8,8 @@
 // screens of scrolling, so a long page spreads the whole world over its length
 // and a short one only gets as deep as its length takes it, instead of
 // rushing the whole world past in a screen or two.
+import { onStableResize, stableHeight } from './stableResize.js'
+
 const MIN_TRAVEL = 4.5
 let max = 0
 let progress = 0
@@ -21,7 +23,7 @@ const CSS_SCROLL_DRIVEN =
   typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()')
 
 const clamp = (v) => Math.min(1, Math.max(0, v))
-const travel = () => Math.max(max, MIN_TRAVEL * window.innerHeight)
+const travel = () => Math.max(max, MIN_TRAVEL * stableHeight())
 
 function compute() {
   const y = window.scrollY
@@ -31,7 +33,7 @@ function compute() {
 }
 
 function measure() {
-  max = document.documentElement.scrollHeight - window.innerHeight
+  max = document.documentElement.scrollHeight - stableHeight()
   compute()
 }
 
@@ -47,7 +49,7 @@ function ensureStarted() {
   started = true
   measure()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', measure)
+  onStableResize(measure)
 }
 
 // subscribe to world progress (0..1). fires immediately with the current value.

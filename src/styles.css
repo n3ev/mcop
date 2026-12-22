@@ -1585,9 +1585,6 @@ html.is-dead .depth-meter { visibility: hidden; }
   }
   .ember, .firefly, .cloud, .title-screen::before { display: none !important; }
   .rv { opacity: 1 !important; transform: none !important; }
-  /* hold the world still (the 0.001ms rule would otherwise freeze the scroll
-     animation at a random frame); show the calm sky, no parallax */
-  .world-img { animation: none !important; transform: translateX(-50%) !important; }
   .scroll-xp-fill { animation: none !important; }
 }
 
@@ -1824,7 +1821,11 @@ html[data-theme='day'] .dig-cue { text-shadow: 1px 0 0 currentColor, 2px 2px 0 r
    ═══════════════════════════════════════════════════════════════════ */
 .world-bg {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;   /* a phone's URL bar hiding must not resize the world */
   z-index: -1;
   overflow: hidden;
   /* THE stretch fix. a negative-z-index fixed element is merged into the root
@@ -1839,76 +1840,43 @@ html[data-theme='day'] .dig-cue { text-shadow: 1px 0 0 currentColor, 2px 2px 0 r
   will-change: transform;
   backface-visibility: hidden;
 }
-/* the render is shown at its natural aspect — full width, never cropped
-   or blown up. scrolling the page pans the viewport down the full
-   composition: sky at the top of the page, bedrock at the bottom. */
+/* the day and Nether renders are shown at their natural aspect: full width,
+   never cropped. WorldBackdrop pans them with the page and only adds them once
+   you go there; they fade in when they've been decoded. */
 .world-img {
   position: absolute;
   top: 0;
   left: 50%;
   width: max(100vw, 91vh);   /* wide enough to always fill the viewport */
   height: auto;
-  /* fallback for browsers without scroll-driven animations: JS drives --scrollp */
-  transform:
-    translateX(-50%)
-    translateY(calc(var(--scrollp, 0) * var(--parallax) * min(0px, 100vh - 1.1024 * max(100vw, 91vh))));
-  transition: opacity 2s ease;
-  will-change: transform;
-}
-/* the night fly-through, as the layers tools/world/build_night_layers.py
-   rebuilt it from: placed in the recording's own 3840x2160 frame (scaled to
-   cover the viewport) and only ever moved with transforms and opacity, so the
-   GPU composites it and nothing repaints while scrolling. it fades with the
-   theme on the same 2s as the day image; once faded out it's hidden, so the
-   GPU stops compositing it. the poster shows until the first layers are in. */
-.world-layers {
-  position: absolute;
-  inset: 0;
-  transition: opacity 2s ease;
-}
-html[data-theme='day'] .world-layers {
+  transform: translateX(-50%);
+  opacity: 0;
   visibility: hidden;
   transition: opacity 2s ease, visibility 0s 2s;
 }
-.wl-frame {
+.world-nether { width: max(100vw, 106vh); }
+html[data-theme='day'] .world-day.is-in,
+html[data-dimension='nether'] .world-nether.is-in {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 2s ease;
+}
+/* the night world is one canvas (lib/nightRenderer.js). the poster shows until
+   its first frame, and the canvas hides once day or the Nether covers it, so
+   the GPU stops compositing it. */
+.world-night {
   position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
   transition: opacity 0.6s ease;
 }
-.wl-frame.is-ready { opacity: 1; }
-.wl-kf {
-  display: none; /* WorldBackdrop mounts the keyframes around the current depth */
-  position: absolute;
-  inset: 0;
-  will-change: opacity;
-}
-/* each layer: a window onto its keyframe's atlas */
-.wl-layer {
-  position: absolute;
-  overflow: hidden;
-  will-change: transform;
-}
-.wl-layer > img,
-.wl-near {
-  position: absolute;
-  max-width: none;
-  image-rendering: auto; /* smooth: these are scaled and move by fractions of a pixel */
-}
-.wl-near {
-  left: 0;
-  width: 100%;
-  will-change: transform;
-}
-.wl-star {
-  position: absolute;
-  left: 0;
-  top: 0;
-  background-image: var(--wl-stars);
-  background-repeat: no-repeat;
-  will-change: transform;
+.is-ready .world-night { opacity: 1; }
+html[data-theme='day'] .day-in .world-night,
+html[data-dimension='nether'] .nether-in .world-night {
+  visibility: hidden;
+  transition: visibility 0s 2s;
 }
 .world-poster {
   position: absolute;
@@ -1916,38 +1884,9 @@ html[data-theme='day'] .world-layers {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: visibility 0s 0.7s;
 }
-.world-day { opacity: 0; }
-html[data-theme='day'] .world-day { opacity: 1; }
-html[data-theme='day'] .world-night { opacity: 0; }
-
-/* the nether dimension (/nether): the cross-section covers the whole viewport
-   (width factor 1.06 = 1/0.9457 aspect), so it simply fades in over whichever
-   theme is showing and fades away when you portal home. */
-.world-nether { width: max(100vw, 106vh); opacity: 0; }
-html[data-dimension='nether'] .world-nether { opacity: 1; }
-
-/* the smooth path: pan the render on the compositor thread, driven directly by
-   the document's scroll position. no JS, no main-thread work, no stutter. */
-@supports (animation-timeline: scroll()) {
-  .world-img {
-    transform: translateX(-50%);
-    animation-name: world-pan;
-    animation-timeline: scroll(root block);
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-  }
-  @keyframes world-pan {
-    from { transform: translateX(-50%) translateY(0); }
-    to   { transform: translateX(-50%) translateY(calc(var(--parallax) * min(0px, 100vh - 1.1024 * max(100vw, 91vh)))); }
-  }
-  /* the day + nether images ride the JS glide loop instead (inline transform
-     from WorldBackdrop): raw scroll-linking makes each wheel notch JUMP the
-     image 1:1 with the page, while the glide eases it — and as single
-     continuous images they can sit at any sub-pixel position, so eased is
-     strictly smoother */
-  .world-day, .world-nether { animation-name: none; }
-}
+.is-ready .world-poster { visibility: hidden; }
 
 /* a whisper of a scrim so type stays readable over the render */
 .world-tint {
@@ -2093,7 +2032,6 @@ html[data-theme='day'] .world-tint {
     0 10px 24px rgba(0, 0, 0, 0.45),
     0 0 28px rgba(126, 224, 88, 0.28);
   text-shadow: 1px 0 0 currentColor, 2px 2px 0 rgba(10, 30, 6, 0.65);
-  animation: cta-breathe 2.8s ease-in-out infinite;
 }
 .btn.cta::after {                 /* a band of light sweeps across */
   content: '';
@@ -2125,13 +2063,17 @@ html[data-theme='day'] .world-tint {
     0 2px 0 #1c3a10,
     0 0 22px rgba(126, 224, 88, 0.3);
 }
+.btn.cta::before {                /* the glow breathes: only its opacity moves */
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 26px rgba(226, 255, 190, 0.6);
+  animation: cta-breathe 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
 @keyframes cta-breathe {
-  0%, 100% { box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, 0.38), inset -3px -3px 0 rgba(0, 0, 0, 0.38),
-    0 6px 0 #1c3a10, 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 24px rgba(126, 224, 88, 0.22); }
-  50% { box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, 0.38), inset -3px -3px 0 rgba(0, 0, 0, 0.38),
-    0 6px 0 #1c3a10, 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 42px rgba(126, 224, 88, 0.42); }
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
 }
 @keyframes cta-shine {
   0%, 55%   { transform: translateX(-160%) skewX(-12deg); }
@@ -3144,3 +3086,10 @@ a.btn, a.btn:hover { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .match-night-dot { animation: none; }
 }
+
+/* anything scrolled out of view stops animating (lib/offscreen.js) */
+.is-off, .is-off *, .is-off::before, .is-off::after, .is-off *::before, .is-off *::after {
+  animation-play-state: paused !important;
+}
+
+.fps-meter { position: fixed; left: 8px; bottom: 8px; z-index: 2000; padding: 4px 8px; background: #000; color: #80ff20; font-size: 12px; }

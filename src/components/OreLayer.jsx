@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { worldProgressAt } from '../lib/scroll.js'
+import { onStableResize } from '../lib/stableResize.js'
 import { ORES, ITEM, oreTexture, pickOre, breakTime, canMine, collect, pickNeeded, getMine } from '../lib/mining.js'
 
 // the cave walls: ore veins along the edges of every page, each kind at the
@@ -248,7 +249,7 @@ export default function OreLayer() {
     const t1 = setTimeout(run, 500)
     const t2 = setTimeout(run, 1400)
     const onResize = () => soon(250)
-    window.addEventListener('resize', onResize)
+    const unresize = onStableResize(onResize)
     const mo = new MutationObserver(() => soon(60))
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-dimension'] })
     let lastH = document.documentElement.scrollHeight
@@ -257,7 +258,7 @@ export default function OreLayer() {
       if (Math.abs(h - lastH) > 80) { lastH = h; soon(300) }
     })
     ro.observe(document.body)
-    return () => { clearTimeout(t); clearTimeout(t1); clearTimeout(t2); window.removeEventListener('resize', onResize); mo.disconnect(); ro.disconnect() }
+    return () => { clearTimeout(t); clearTimeout(t1); clearTimeout(t2); unresize(); mo.disconnect(); ro.disconnect() }
   }, [pathname])
 
   useEffect(() => {
