@@ -135,7 +135,7 @@ export default function Account() {
           {phase === 'joining' && (
             <>
               <ol className="steps">
-                <li>Open Minecraft (1.21.4) → Multiplayer → Add Server</li>
+                <li>Open Minecraft (1.21.4 to 26.4.1) → Multiplayer → Add Server</li>
                 <li>
                   Join <code>{serverHost}</code>
                   <button className="btn small" style={{ marginLeft: 8 }} onClick={copyHost}>{copied ? 'Copied ✓' : 'Copy'}</button>

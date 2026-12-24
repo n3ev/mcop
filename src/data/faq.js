@@ -1,7 +1,7 @@
 // the FAQ on /help — also baked into /help/index.html as FAQPage structured
 // data at build time (vite.config.js), so search results can show the answers
 export const COMMON = [
-  { q: 'What do I need to play?', a: "Minecraft Java Edition (1.21.4) and a Microsoft account. We whitelist your exact username on a private server. No mods, no launcher tricks. Bedrock isn't supported yet." },
+  { q: 'What do I need to play?', a: "Minecraft Java Edition (any version from 1.21.4 to 26.4.1; the server runs 26.3) and a Microsoft account. We whitelist your exact username on a private server. No mods, no launcher tricks. Bedrock isn't supported yet." },
   { q: 'Is it actually free?', a: "Yes. Matching, the private server, friend invites, saving your world and downloading it are all free. There's an optional membership, the Campfire, for people who want to chip in: it gets you longer sessions, a spot first in line when servers are busy and cosmetic embers in-game. Nothing you can buy changes gameplay." },
   { q: 'How old do I have to be?', a: "13 or older. You tell us your age group when you play: under-18s are only ever matched with other under-18s, and adults with adults. If you're inviting a friend in a different age group (a parent playing with their kid, say), you'll both see a warning and have to confirm you know each other." },
   { q: "What's a match night?", a: "A couple of set times a week when everyone tries to come at once, so you're more likely to get a buddy. You'll find the next one on the home page, shown in your own time. Say you'll come and we'll email you once, an hour before." },
@@ -20,7 +20,7 @@ export const COMMON = [
 
 export const TROUBLE = [
   { q: "The server says I'm not whitelisted", a: 'Your Minecraft username has to match exactly, capital letters and all. If you recently changed your name, use the new one. Still stuck? Hop back to the start and requeue so we can re-add you.' },
-  { q: "I can't connect to the server", a: "Double-check you're on Java Edition 1.21.4, not Bedrock and not an older or newer version. Paste the IP into Multiplayer exactly as shown, with no spaces. If it times out, give it a few seconds and hit refresh; a fresh world takes a moment to spin up." },
+  { q: "I can't connect to the server", a: "Double-check you're on Java Edition, version 1.21.4 to 26.4.1, not Bedrock. Paste the IP into Multiplayer exactly as shown, with no spaces. If it times out, give it a few seconds and hit refresh; a fresh world takes a moment to spin up." },
   { q: 'My buddy never showed up', a: "If they don't join within ten minutes, we free up the server and put you back at the front of the queue automatically, with priority. You'll get matched again fast, no penalty to you." },
   { q: 'The timer ran out mid-build', a: "You can add 30 minutes from the session page as long as nobody's waiting for a server (Campfire members can even when it's busy). Want to come back later instead? Save the world before you leave and download it." },
   { q: "My kit or the mode menu didn't appear", a: "Your starting kit drops in the moment you join. The mode menu opens once you're both in; closed it by accident? Type /hour in chat. Stuck on a quest, type /quest; in the Redstone Lab, /hint. A quick relog fixes the rest." },

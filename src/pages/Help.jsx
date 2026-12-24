@@ -16,8 +16,8 @@ export default function Help() {
             <div className="hour-grid">
               <div className="hour-card">
                 <span className="hour-icon"><Ico name="block:grass-side" /></span>
-                <h3 className="hour-title">Java 1.21.4</h3>
-                <p className="hour-desc">Minecraft Java Edition on version 1.21.4, plus the Microsoft account you already log in with. Bedrock isn't supported yet.</p>
+                <h3 className="hour-title">Java 1.21.4 to 26.4.1</h3>
+                <p className="hour-desc">Minecraft Java Edition on any version from 1.21.4 to 26.4.1 (the server runs 26.3), plus the Microsoft account you already log in with. Bedrock isn't supported yet.</p>
               </div>
               <div className="hour-card">
                 <span className="hour-icon"><Ico name="name_tag" /></span>

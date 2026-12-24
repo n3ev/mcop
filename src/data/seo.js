@@ -18,7 +18,7 @@ export const PAGES = {
   '/help': {
     page: true,
     title: 'Help & FAQ · MCOP',
-    description: 'What you need to play (Minecraft Java 1.21.4), how matching works, what happens if your buddy never shows, and the house rules.',
+    description: 'What you need to play (Minecraft Java 1.21.4 to 26.4.1), how matching works, what happens if your buddy never shows, and the house rules.',
   },
   '/contact': {
     page: true,

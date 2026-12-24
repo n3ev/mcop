@@ -107,6 +107,7 @@ export default function PartyRoom({ party, onGone }) {
   if (!both) line = 'Send your friend the link. As soon as they open it and add their Minecraft name, your server starts.'
   else if (needsConfirm) line = host ? '' : `Waiting for ${hostName} to confirm they know you.`
   else if (view?.waitingForServer) line = "You're both here. Every server is busy right now, so you're next in line."
+  else if (view?.waking) line = "You're both here. Waking up your server, about a minute."
   else line = host ? `${guestName} sat down. Lighting up your world…` : 'Lighting up your world…'
 
   return (
@@ -152,7 +153,7 @@ export default function PartyRoom({ party, onGone }) {
         <div className="xpbar" role="progressbar" aria-label="Starting your server"><div className="xpbar-fill" /></div>
       )}
 
-      <p className="muted small">You'll both need Minecraft: Java Edition. The server is on 1.21.4.</p>
+      <p className="muted small">You'll both need Minecraft: Java Edition. Any version from 1.21.4 to 26.4.1 works.</p>
       {status !== 'starting' && (
         <button className="btn ghost" disabled={leaving} onClick={leave}>{host ? 'Cancel the invite' : 'Leave'}</button>
       )}

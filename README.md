@@ -25,7 +25,7 @@ the whole site is a cut-away of a minecraft world you scroll down through, sky t
 
 - frontend: react + vite + plain css, deployed on vercel
 - backend: node + express + socket.io + sqlite, self-hosted on my pc ([mcop-server](https://github.com/n3ev/mcop-server), private)
-- minecraft: paper 1.21.4, exposed via playit.gg
+- minecraft: paper 26.3 (viaversion lets 1.21.4 to 26.4.1 join), exposed via playit.gg
 - api tunnel: cloudflare tunnel (api.mcop.world)
 
 ## running it

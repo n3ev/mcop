@@ -27,6 +27,7 @@ export default function Waiting() {
   const [pun] = useState(() => PUNS[Math.floor(Math.random() * PUNS.length)])
   const [position, setPosition] = useState(null)
   const [offline, setOffline] = useState(() => !loadSession().queueId)
+  const [waking, setWaking] = useState(false)  // matched; the game server's PC is starting up
   const [attempt, setAttempt] = useState(0)   // bumps after a successful retry
 
   const patience = session.answers?.patience ?? 'Within 1 hour'
@@ -49,6 +50,14 @@ export default function Waiting() {
 
     socket.on('queue_joined', ({ position: pos }) => setPosition(pos))
 
+    // sent every few seconds until the server is up. if it stops with no match, the buddy left
+    let quiet
+    socket.on('server_waking', () => {
+      setWaking(true)
+      clearTimeout(quiet)
+      quiet = setTimeout(() => setWaking(false), 15000)
+    })
+
     socket.on('match_found', ({ partner, score, server, matchId, role, quest, modes, endsAt, campfire }) => {
       saveSession({ partner, score, server, matchId, role, quest, modes: modes || null, endsAt, party: false, campfire: !!campfire })
       notifyMatchFound(partner?.displayName || 'your buddy')
@@ -57,7 +66,7 @@ export default function Waiting() {
       nav('/session')
     })
 
-    return () => socket.disconnect()
+    return () => { clearTimeout(quiet); socket.disconnect() }
   }, [attempt])
 
   if (offline) {
@@ -66,8 +75,8 @@ export default function Waiting() {
 
   return (
     <section className="card center">
-      <span className="tag">You're in the queue</span>
-      <h2 className="waiting-pun">{pun}</h2>
+      <span className={'tag' + (waking ? ' good' : '')}>{waking ? 'Buddy found' : "You're in the queue"}</span>
+      <h2 className="waiting-pun" aria-live="polite">{waking ? 'Waking up your server. About a minute.' : pun}</h2>
       <p className="muted">
         We'll email <strong>{session.email}</strong> the moment your match is ready.
         {position && <> You're <strong>#{position}</strong> in line.</>}
